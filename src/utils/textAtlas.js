@@ -3,9 +3,9 @@
 // Tamil, Thai, Khmer, Nastaliq Urdu and joined Arabic all render correctly.
 import * as THREE from 'three'
 
-const FONT_PX = 84
-const CELL = 128 // atlas row height (px); every word instance has this aspect basis
-const PAD = 16
+const FONT_PX = 96
+const CELL = 144 // atlas row height (px); every word instance has this aspect basis
+const PAD = 18
 const ATLAS_W = 4096
 
 // per-script optical size tweaks so all languages read at a similar visual size
@@ -65,7 +65,7 @@ export function buildAtlas(phrases, stacks) {
   texture.generateMipmaps = true
   texture.minFilter = THREE.LinearMipmapLinearFilter
   texture.magFilter = THREE.LinearFilter
-  texture.anisotropy = 8
+  texture.anisotropy = 16
   texture.needsUpdate = true
   return { texture, entries, canvas }
 }

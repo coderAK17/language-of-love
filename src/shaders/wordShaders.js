@@ -93,8 +93,8 @@ const vertex = /* glsl */ `
     float diff = abs(dot(N, L));
     float rim = pow(1.0 - abs(dot(N, V)), 3.0);
     vec3 base = iColor.rgb;
-    vColor = base * (0.28 + 0.8 * diff) * vec3(1.0, 0.95, 0.97)
-           + vec3(1.0, 0.86, 0.62) * rim * 0.12 * (0.3 + dot(base, vec3(0.33)));
+    vColor = base * (0.48 + 0.72 * diff) * vec3(1.0, 0.96, 0.98)
+           + vec3(1.0, 0.88, 0.68) * rim * 0.14 * (0.35 + dot(base, vec3(0.33)));
     if (wp.y < 0.0) vVis = 0.0;
 
     gl_Position = projectionMatrix * viewMatrix * vec4(wp, 1.0);
@@ -120,13 +120,14 @@ export const solidFragment = fragHead + /* glsl */ `
     if (vVis < 0.002) discard;
     vec2 uv = atlasUv();
     float a = texture2D(uMap, uv).a;
-    // keep thin strokes from vanishing in small mip levels
+    // keep thin strokes crisp up close and legible at distance
     vec2 dx = dFdx(uv * uAtlasSize), dy = dFdy(uv * uAtlasSize);
     float lod = max(0.0, 0.5 * log2(max(dot(dx, dx), dot(dy, dy))));
-    a *= 1.0 + lod * 0.28;
-    float th = mix(1.0, 0.42, vVis);
-    float cov = smoothstep(th - 0.14, th + 0.14, a);
-    if (cov < 0.01) discard;
+    a *= 1.0 + min(lod, 2.5) * 0.18;
+    float fw = clamp(fwidth(a) * 0.85, 0.025, 0.1);
+    float th = mix(0.95, 0.44, vVis);
+    float cov = smoothstep(th - fw, th + fw, a);
+    if (cov < 0.02) discard;
     vec3 col = vColor * (1.0 + 0.45 * vFly) + vec3(1.0, 0.9, 0.75) * 0.1 * vFly;
     gl_FragColor = vec4(col, cov);
   }

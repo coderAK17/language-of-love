@@ -53,15 +53,15 @@ export default function Experience({ atlas, flower, playId }) {
   return (
     <>
       <color attach="background" args={['#070306']} />
-      <fogExp2 attach="fog" args={['#070306', 0.03]} />
+      <fogExp2 attach="fog" args={['#070306', 0.018]} />
       <Lighting />
       <TypographyFlower atlas={atlas} flower={flower} uniforms={uniforms} />
       <ParticleSystem uniforms={uniforms} />
       <ReflectiveFloor />
       <CameraController cam={cam} uniforms={uniforms} free={free} />
       <EffectComposer multisampling={4}>
-        <Bloom mipmapBlur luminanceThreshold={0.86} luminanceSmoothing={0.2} intensity={0.35} radius={0.6} />
-        <Vignette eskil={false} offset={0.3} darkness={0.6} />
+        <Bloom mipmapBlur luminanceThreshold={0.96} luminanceSmoothing={0.2} intensity={0.22} radius={0.45} />
+        <Vignette eskil={false} offset={0.3} darkness={0.55} />
       </EffectComposer>
     </>
   )
